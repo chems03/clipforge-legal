@@ -257,6 +257,7 @@ form h3 em{color:var(--bordeaux)}
 .form-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:8px}
 .form-foot small{color:var(--gris);font-size:.8rem;max-width:260px}
 .form-ok{display:none;background:#e8f0d8;color:#3d5a1a;padding:16px 18px;border-radius:14px;margin-bottom:20px;font-weight:600}
+.form-err{background:#f6e0e4;color:#7a1631}
 
 footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;font-size:.88rem}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);padding-top:30px}
@@ -484,19 +485,17 @@ footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;fo
         <p data-reveal>Besoin d’une équipe pour vos travaux viticoles ? Alliance Viti Services étudie vos besoins et vous propose une solution adaptée. Devis gratuit et sans engagement.</p>
         <div class="coord">
           <a href="tel:+33651718122" data-reveal><span><small>Téléphone</small><b>06 51 71 81 22</b></span><span class="arr">↗</span></a>
-          <a href="mailto:contact@alliancevitiservices.com" data-reveal style="--d:.1"><span><small>E-mail</small><b>contact@alliancevitiservices.com</b></span><span class="arr">↗</span></a>
+          <a href="mailto:contact@alliancevitiservices.fr" data-reveal style="--d:.1"><span><small>E-mail</small><b>contact@alliancevitiservices.fr</b></span><span class="arr">↗</span></a>
         </div>
       </div>
 
-      <!-- Envoi par e-mail via FormSubmit : au 1er envoi, cliquer sur le lien de confirmation reçu sur l'adresse ci-dessous. -->
-      <form id="devis" action="https://formsubmit.co/contact@alliancevitiservices.com" method="POST" data-reveal>
+      <!-- Envoi par e-mail via contact.php (hébergement OVH). L'adresse de réception se règle dans contact.php. -->
+      <form id="devis" action="contact.php" method="POST" data-reveal>
         <h3>Demande de <em>devis gratuit</em></h3>
         <p class="form-sub">Réponse rapide, sans engagement.</p>
         <div class="form-ok" id="formOk">Merci ! Votre demande a bien été envoyée. Nous vous recontactons très vite.</div>
-        <input type="hidden" name="_subject" value="Nouvelle demande de devis – site Alliance Viti Services">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="form-ok form-err" id="formErr">L’envoi n’a pas abouti. Appelez-nous au 06 51 71 81 22 ou écrivez à contact@alliancevitiservices.fr.</div>
+        <input type="text" name="site_web" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row">
           <div class="f"><input id="nom" name="Nom" placeholder=" " required autocomplete="name"><label for="nom">Nom / Prénom *</label></div>
           <div class="f"><input id="domaine" name="Domaine" placeholder=" " autocomplete="organization"><label for="domaine">Domaine / Exploitation</label></div>
@@ -535,7 +534,7 @@ footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;fo
     <div class="foot-logo"><img src="images/logo.png" alt="Alliance Viti Services"></div>
     <div class="foot">
       <span>© <span id="annee"></span> Alliance Viti Services – Prestataire viticole à vos côtés</span>
-      <span><a href="tel:+33651718122">06 51 71 81 22</a> · <a href="mailto:contact@alliancevitiservices.com">contact@alliancevitiservices.com</a></span>
+      <span><a href="tel:+33651718122">06 51 71 81 22</a> · <a href="mailto:contact@alliancevitiservices.fr">contact@alliancevitiservices.fr</a></span>
       <a href="#accueil" class="to-top" aria-label="Haut de page">↑</a>
     </div>
   </div>
@@ -633,9 +632,10 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttr
 $('#devis').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,btn=$('button[type=submit]',f),txt=$('.btn-txt',btn);
   btn.disabled=true;txt.textContent='Envoi…';
-  try{const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
-    if(!r.ok)throw 0;f.reset();$('#formOk').style.display='block';$('#formOk').scrollIntoView({behavior:'smooth',block:'center'})}
-  catch(_){f.submit()}
+  const ok=$('#formOk'),err=$('#formErr');ok.style.display=err.style.display='none';
+  try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+    const j=await r.json();if(!r.ok||!j.ok)throw 0;f.reset();ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'})}
+  catch(_){err.style.display='block';err.scrollIntoView({behavior:'smooth',block:'center'})}
   finally{btn.disabled=false;txt.textContent='Envoyer ma demande'}
 });
 })();
