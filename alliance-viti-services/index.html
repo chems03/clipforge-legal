@@ -39,7 +39,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 .loader{position:fixed;inset:0;z-index:10000;background:var(--noir);display:grid;place-items:center;transition:clip-path 1.1s var(--ease) .1s;clip-path:inset(0 0 0 0)}
 .loader.done{clip-path:inset(0 0 100% 0)}
 .loader-inner{text-align:center;color:var(--creme)}
-.loader-logo{width:180px;background:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;padding:22px;margin:0 auto 26px;animation:pop 1s var(--ease) both}
+.loader-logo{width:min(340px,80vw);background:#fff;border-radius:28px;display:grid;place-items:center;padding:18px 26px;margin:0 auto 26px;animation:pop 1s var(--ease) both}
 .loader-count{font-family:var(--serif);font-size:1rem;letter-spacing:.3em;color:var(--or)}
 .loader-bar{width:180px;height:1px;background:rgba(255,255,255,.15);margin:14px auto 0;overflow:hidden}
 .loader-bar i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
@@ -61,7 +61,10 @@ header.hide{transform:translateY(-130%)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 8px 8px 10px;border-radius:999px;background:rgba(23,11,15,.35);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.12);transition:background .4s}
 header.solid .nav{background:rgba(23,11,15,.82)}
 .brand{display:flex;align-items:center;gap:12px;color:#fff}
-.brand-logo{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:5px;flex:none}
+.brand-logo{width:168px;height:92px;border-radius:22px;background:#fff;display:grid;place-items:center;padding:6px 14px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand-txt{display:none}
+@media (max-width:560px){.brand-logo{width:128px;height:72px;padding:4px 10px}}
 .brand-txt{font-family:var(--serif);font-size:1.15rem;line-height:1;letter-spacing:.06em;text-transform:uppercase}
 .brand-txt small{display:block;font-size:.72rem;letter-spacing:.2em;color:var(--or);margin-top:4px}
 .menu{display:flex;list-style:none;gap:4px}
@@ -261,7 +264,7 @@ form h3 em{color:var(--bordeaux)}
 
 footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;font-size:.88rem}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);padding-top:30px}
-.foot-logo{width:110px;background:#fff;border-radius:50%;aspect-ratio:1;padding:10px;display:grid;place-items:center;margin-bottom:40px}
+.foot-logo{width:240px;background:#fff;border-radius:24px;padding:14px 20px;display:grid;place-items:center;margin-bottom:40px}
 .to-top{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:var(--or);transition:.4s}
 .to-top:hover{background:var(--or);color:var(--noir)}
 
@@ -339,8 +342,8 @@ footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;fo
 <main>
 <!-- HERO -->
 <section class="hero" id="accueil">
-  <div class="hero-media"><img src="images/hero.jpg" alt="Vignoble au soleil couchant" id="heroImg"></div>
-  <figure class="hero-float" data-speed="-0.15"><img src="images/equipe.jpg" alt="Taille de la vigne"><figcaption><b>Savoir-faire</b>Travaux manuels réalisés par une équipe qualifiée</figcaption></figure>
+  <div class="hero-media"><img src="images/hero.svg" alt="Vignoble au soleil couchant" id="heroImg"></div>
+  <figure class="hero-float" data-speed="-0.15"><img src="images/equipe.svg" alt="Taille de la vigne"><figcaption><b>Savoir-faire</b>Travaux manuels réalisés par une équipe qualifiée</figcaption></figure>
   <div class="badge" aria-hidden="true">
     <svg viewBox="0 0 130 130"><defs><path id="c" d="M65,65 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text fill="#f4ede2" font-size="11.5" letter-spacing="3.2" font-family="Manrope" font-weight="600"><textPath href="#c">PRESTATAIRE VITICOLE • À VOS CÔTÉS • </textPath></text></svg>
     <span>❦</span>
@@ -374,8 +377,8 @@ footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;fo
 <section class="sec" id="entreprise">
   <div class="wrap about-grid">
     <div class="about-media" data-group>
-      <div class="m1 clip"><img src="images/equipe.jpg" alt="Taille au sécateur" data-speed="0.08"></div>
-      <div class="m2 clip"><img src="images/vendanges.jpg" alt="Vendanges manuelles" data-speed="0.12"></div>
+      <div class="m1 clip"><img src="images/equipe.svg" alt="Taille au sécateur" data-speed="0.08"></div>
+      <div class="m2 clip"><img src="images/vendanges.svg" alt="Vendanges manuelles" data-speed="0.12"></div>
       <div class="stamp" data-speed="-0.12">100 %<br>travail<br>manuel</div>
     </div>
     <div class="about-text">
@@ -405,12 +408,12 @@ footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;fo
       <p class="lead" data-reveal>Des travaux viticoles manuels, réalisés avec précision et adaptés à vos pratiques. Survolez une carte pour en savoir plus.</p>
     </div>
     <div class="hs-track" id="hsTrack">
-      <article class="svc" tabindex="0"><img src="images/taille.jpg" alt=""><span class="svc-num">01</span><span class="svc-tag">Hiver</span><div class="svc-body"><h3>Taille de<br>la vigne</h3><p>Taille guyot, taille cordon et autres méthodes adaptées à votre domaine.</p><span class="plus">+</span></div></article>
-      <article class="svc" tabindex="0"><img src="images/baissage.jpg" alt=""><span class="svc-num">02</span><span class="svc-tag">Fin d’hiver</span><div class="svc-body"><h3>Baissage</h3><p>Mise en place et entretien du palissage, baissage des bois et bonne conduite de la vigne.</p><span class="plus">+</span></div></article>
-      <article class="svc" tabindex="0"><img src="images/vert.jpg" alt=""><span class="svc-num">03</span><span class="svc-tag">Printemps</span><div class="svc-body"><h3>Travaux<br>en vert</h3><p>Ébourgeonnage, épamprage, effeuillage et éclaircissage.</p><span class="plus">+</span></div></article>
-      <article class="svc" tabindex="0"><img src="images/palissage.jpg" alt=""><span class="svc-num">04</span><span class="svc-tag">Été</span><div class="svc-body"><h3>Palissage</h3><p>Pose, relevage et entretien des fils et des piquets.</p><span class="plus">+</span></div></article>
-      <article class="svc" tabindex="0"><img src="images/vendanges.jpg" alt=""><span class="svc-num">05</span><span class="svc-tag">Automne</span><div class="svc-body"><h3>Vendanges<br>manuelles</h3><p>Récolte sélective et soignée, dans le respect de la qualité de la récolte.</p><span class="plus">+</span></div></article>
-      <article class="svc" tabindex="0"><img src="images/entretien.jpg" alt=""><span class="svc-num">06</span><span class="svc-tag">Toute l’année</span><div class="svc-body"><h3>Entretien des<br>parcelles</h3><p>Travaux ponctuels, nettoyage manuel et assistance aux exploitations.</p><span class="plus">+</span></div></article>
+      <article class="svc" tabindex="0"><img src="images/taille.svg" alt=""><span class="svc-num">01</span><span class="svc-tag">Hiver</span><div class="svc-body"><h3>Taille de<br>la vigne</h3><p>Taille guyot, taille cordon et autres méthodes adaptées à votre domaine.</p><span class="plus">+</span></div></article>
+      <article class="svc" tabindex="0"><img src="images/baissage.svg" alt=""><span class="svc-num">02</span><span class="svc-tag">Fin d’hiver</span><div class="svc-body"><h3>Baissage</h3><p>Mise en place et entretien du palissage, baissage des bois et bonne conduite de la vigne.</p><span class="plus">+</span></div></article>
+      <article class="svc" tabindex="0"><img src="images/vert.svg" alt=""><span class="svc-num">03</span><span class="svc-tag">Printemps</span><div class="svc-body"><h3>Travaux<br>en vert</h3><p>Ébourgeonnage, épamprage, effeuillage et éclaircissage.</p><span class="plus">+</span></div></article>
+      <article class="svc" tabindex="0"><img src="images/palissage.svg" alt=""><span class="svc-num">04</span><span class="svc-tag">Été</span><div class="svc-body"><h3>Palissage</h3><p>Pose, relevage et entretien des fils et des piquets.</p><span class="plus">+</span></div></article>
+      <article class="svc" tabindex="0"><img src="images/vendanges.svg" alt=""><span class="svc-num">05</span><span class="svc-tag">Automne</span><div class="svc-body"><h3>Vendanges<br>manuelles</h3><p>Récolte sélective et soignée, dans le respect de la qualité de la récolte.</p><span class="plus">+</span></div></article>
+      <article class="svc" tabindex="0"><img src="images/entretien.svg" alt=""><span class="svc-num">06</span><span class="svc-tag">Toute l’année</span><div class="svc-body"><h3>Entretien des<br>parcelles</h3><p>Travaux ponctuels, nettoyage manuel et assistance aux exploitations.</p><span class="plus">+</span></div></article>
       <div class="svc-end"><h3>Un besoin <em>spécifique</em> ?</h3><p style="color:rgba(244,237,226,.65)">Nous étudions chaque demande et construisons une intervention sur-mesure.</p><a href="#contact" class="btn btn-or magnetic">Parlons-en <span class="dot">→</span></a></div>
     </div>
     <div class="hs-bar"><i id="hsBar"></i></div>
@@ -443,10 +446,10 @@ footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;fo
       <p class="lead" data-reveal>Un service de qualité, pensé pour durer.</p>
     </div>
     <div class="stack-cards" id="stack">
-      <article class="scard" style="--i:0"><div class="scard-txt"><span class="n">01 / 04</span><div><h3>Qualité</h3><p>Un travail précis et soigné, contrôlé à chaque rang.</p></div></div><div class="scard-img"><img src="images/taille.jpg" alt=""></div></article>
-      <article class="scard" style="--i:1"><div class="scard-txt"><span class="n">02 / 04</span><div><h3>Respect<br>du végétal</h3><p>Des interventions adaptées et durables, au rythme de la vigne.</p></div></div><div class="scard-img"><img src="images/vert.jpg" alt=""></div></article>
-      <article class="scard" style="--i:2"><div class="scard-txt"><span class="n">03 / 04</span><div><h3>Réactivité</h3><p>Une organisation efficace, des équipes disponibles selon vos besoins et votre calendrier.</p></div></div><div class="scard-img"><img src="images/palissage.jpg" alt=""></div></article>
-      <article class="scard" style="--i:3"><div class="scard-txt"><span class="n">04 / 04</span><div><h3>Confiance</h3><p>Un partenariat durable, à l’écoute des vignerons.</p></div></div><div class="scard-img"><img src="images/paysage.jpg" alt=""></div></article>
+      <article class="scard" style="--i:0"><div class="scard-txt"><span class="n">01 / 04</span><div><h3>Qualité</h3><p>Un travail précis et soigné, contrôlé à chaque rang.</p></div></div><div class="scard-img"><img src="images/taille.svg" alt=""></div></article>
+      <article class="scard" style="--i:1"><div class="scard-txt"><span class="n">02 / 04</span><div><h3>Respect<br>du végétal</h3><p>Des interventions adaptées et durables, au rythme de la vigne.</p></div></div><div class="scard-img"><img src="images/vert.svg" alt=""></div></article>
+      <article class="scard" style="--i:2"><div class="scard-txt"><span class="n">03 / 04</span><div><h3>Réactivité</h3><p>Une organisation efficace, des équipes disponibles selon vos besoins et votre calendrier.</p></div></div><div class="scard-img"><img src="images/palissage.svg" alt=""></div></article>
+      <article class="scard" style="--i:3"><div class="scard-txt"><span class="n">04 / 04</span><div><h3>Confiance</h3><p>Un partenariat durable, à l’écoute des vignerons.</p></div></div><div class="scard-img"><img src="images/paysage.svg" alt=""></div></article>
     </div>
   </div>
 </section>
@@ -459,12 +462,12 @@ footer{background:var(--noir);color:rgba(244,237,226,.55);padding:70px 0 34px;fo
       <p class="lead" data-reveal style="color:rgba(244,237,226,.6)">Quelques images de nos chantiers et des paysages où nous intervenons.</p>
     </div>
     <div class="bento" id="bento" data-group>
-      <button class="b1 clip" data-cap="Vignoble au coucher du soleil"><img src="images/hero.jpg" alt="Vignoble au coucher du soleil" data-speed="0.06"></button>
-      <button class="b2 clip" data-cap="Taille au sécateur"><img src="images/equipe.jpg" alt="Taille au sécateur" data-speed="0.06"></button>
-      <button class="b3 clip" data-cap="Vendanges manuelles"><img src="images/vendanges.jpg" alt="Vendanges manuelles" data-speed="0.06"></button>
-      <button class="b4 clip" data-cap="Travaux en vert"><img src="images/vert.jpg" alt="Travaux en vert" data-speed="0.06"></button>
-      <button class="b5 clip" data-cap="Paysage viticole"><img src="images/paysage.jpg" alt="Paysage viticole" data-speed="0.06"></button>
-      <button class="b6 clip" data-cap="Rangs de vigne"><img src="images/entretien.jpg" alt="Rangs de vigne" data-speed="0.06"></button>
+      <button class="b1 clip" data-cap="Vignoble au coucher du soleil"><img src="images/hero.svg" alt="Vignoble au coucher du soleil" data-speed="0.06"></button>
+      <button class="b2 clip" data-cap="Taille au sécateur"><img src="images/equipe.svg" alt="Taille au sécateur" data-speed="0.06"></button>
+      <button class="b3 clip" data-cap="Vendanges manuelles"><img src="images/vendanges.svg" alt="Vendanges manuelles" data-speed="0.06"></button>
+      <button class="b4 clip" data-cap="Travaux en vert"><img src="images/vert.svg" alt="Travaux en vert" data-speed="0.06"></button>
+      <button class="b5 clip" data-cap="Paysage viticole"><img src="images/paysage.svg" alt="Paysage viticole" data-speed="0.06"></button>
+      <button class="b6 clip" data-cap="Rangs de vigne"><img src="images/entretien.svg" alt="Rangs de vigne" data-speed="0.06"></button>
     </div>
   </div>
 </section>
